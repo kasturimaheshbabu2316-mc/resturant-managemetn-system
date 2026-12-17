@@ -6,3 +6,4 @@ desktop.ini
 *.tmp
 .vscode/
 .idea/
+RestaurantManagementSystem/RMS/data/*.db

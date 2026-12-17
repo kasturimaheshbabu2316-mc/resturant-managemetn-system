@@ -22,9 +22,11 @@ A PHP + MySQL web application for browsing restaurants and menus, placing food o
 
 2. **Web Server (PHP 8+ with `mysqli`)**
    - Using PHP's built-in server from `RestaurantManagementSystem/RS`:
+
      ```bash
      php -S localhost:8000
      ```
+
    - Or serve `RestaurantManagementSystem/RS` via XAMPP / WAMP / Laragon.
 
 3. **Access**
