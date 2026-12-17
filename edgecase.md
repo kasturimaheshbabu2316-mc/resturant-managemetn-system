@@ -49,9 +49,9 @@ This document catalogues edge cases, boundary conditions, failure modes, and mit
 | --- | --- | --- | --- |
 | **Division or Modulo by zero (`/` or `Mod` `0`)** | Could display `Infinity`, `NaN`, or error. | Returns `0` safely when `secondNum === 0`. | Optionally display `"Cannot divide by 0"` and reset state cleanly. |
 | **Multiple decimal points (`12.3.4`)** | Produces invalid numeric strings. | Blocked via `!display.textContent.includes('.')`. | Verified safe. |
-| **Backspace (`<X`) down to a lone minus sign (`"-"`)** | Negating `"5"` to `"-5"` then pressing `<X` leaves `"-"` on screen. | `parseFloat("-") || 0` avoids `NaN` in math, though `"-"` displays briefly. | Reset display to `"0"` when `slice(0, -1)` yields `""` or `"-"`. |
+| **Backspace (`<X`) down to a lone minus sign (`"-"`)** | Negating `"5"` to `"-5"` then pressing `<X` leaves `"-"` on screen. | Fallback to `0` avoids `NaN` in math, though `"-"` displays briefly. | Reset display to `"0"` when `slice(0, -1)` yields `""` or `"-"`. |
 | **Radians vs Degrees in `Sin` / `Cos` / `Tan`** | Entering `90` + `Sin` gives `0.8939966636` (radians) rather than `1` (degrees). | Uses standard JS `Math.sin()`, `Math.cos()`, `Math.tan()` (radians). | Label mode (`RAD`) or add a `DEG/RAD` toggle if degree input is expected by cashiers. |
-| **Pressing `=` with no pending operator** | Clicking `=` immediately after entering a number. | Safely exits early (`if (firstNum === null || operator === null) return;`). | Verified safe. |
+| **Pressing `=` with no pending operator** | Clicking `=` immediately after entering a number. | Safely exits early when `firstNum` or `operator` is `null`. | Verified safe. |
 | **Large exponentiation (`Sqr` repeated)** | Repeated `Sqr` can reach `Infinity`. | Displays `"Infinity"` without crashing. | Guard `!Number.isFinite(res)` to show `"Overflow"` and reset on next key. |
 
 ---
